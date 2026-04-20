@@ -7,16 +7,6 @@ references. The primitive in its final form — `warp_reduce_sum` plus the
 shuffle-in-warp / smem-across-warps / shuffle-in-first-warp tree-fold — is
 reused verbatim by Layer 3 (softmax) and Layer 4 (attention).
 
-Per-kernel profile details: **[docs/03_parallel_reduction.md](../../docs/03_parallel_reduction.md)**.
-
-## Deep Dive Contents
-
-- Warp divergence in the naive interleaved fold and the LSU pipe saturation it causes.
-- Sequential addressing: how the same fold rewritten as `tid < s` unlocks bandwidth.
-- Warp-shuffle final stage: skipping one `__syncthreads` and one SMEM round-trip.
-- Grid-stride accumulation: pinning the block count to match SM resident capacity.
-- Why CUB and our `grid_stride` both land at ≈97% of peak DRAM bandwidth.
-
 ## Results
 
 |                    | naive | sequential | warp_shuffle | grid_stride | cub_device | cub_block | cub_warp |
